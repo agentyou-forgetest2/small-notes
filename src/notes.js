@@ -4,8 +4,9 @@ const notes = new Map();
 let next = 1;
 
 export function add(title, text) {
-  if (!title?.trim()) throw new Error('A note needs a title.');
-  const note = { id: next++, title: title.trim(), text: text ?? '', at: new Date().toISOString() };
+  const trimmedTitle = typeof title === 'string' ? title.trim() : '';
+  if (!trimmedTitle) throw new Error('A note needs a title.');
+  const note = { id: next++, title: trimmedTitle, text: text ?? '', at: new Date().toISOString() };
   notes.set(note.id, note);
   return note;
 }

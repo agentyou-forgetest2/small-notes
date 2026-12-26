@@ -10,3 +10,6 @@ test('a note is kept, newest first', () => {
 });
 
 test('a note needs a title', () => assert.throws(() => add('  '), /title/));
+
+test('a note title must be a string', () =>
+  assert.throws(() => add({}, 'body'), { message: 'A note needs a title.' }));
