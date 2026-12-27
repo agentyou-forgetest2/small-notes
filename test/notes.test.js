@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { add, find, list, remove, search } from '../src/notes.js';
+import { add, find, latest, list, remove, rename, search } from '../src/notes.js';
 
 test('a note is kept, newest first', () => {
   const first = add('Milk', 'Two litres'), second = add(' Bread ');
@@ -25,4 +25,16 @@ test('removing a note by its string ID deletes its numeric key', () => {
   const note = add('removal target', 'unique note');
   assert.equal(remove(String(note.id)), true);
   assert.equal(find(note.id), null);
+});
+
+test('renaming a note to a blank title is rejected', () => {
+  const note = add('Original title');
+  assert.throws(() => rename(note.id, '  '), /title/);
+  assert.equal(note.title, 'Original title');
+});
+
+test('latest notes include the newest note', () => {
+  add('Older note');
+  const newest = add('Newest note');
+  assert.deepEqual(latest(1).map(note => note.id), [newest.id]);
 });
