@@ -1,5 +1,5 @@
 import express from 'express';
-import { add, find, list, search } from './notes.js';
+import { add, find, list, remove, search } from './notes.js';
 import { summarise } from './summary.js';
 
 const app = express();
@@ -13,6 +13,8 @@ app.post('/api/notes', (req, res) => {
   try { res.status(201).json(add(req.body.title, req.body.text)); }
   catch (error) { res.status(400).json({ error: error.message }); }
 });
+
+app.delete('/api/notes/:id', (req, res) => res.sendStatus(remove(req.params.id) ? 204 : 404));
 
 app.get('/notes/:id', async (req, res) => {
   const note = find(req.params.id);
