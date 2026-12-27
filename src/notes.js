@@ -32,4 +32,4 @@ export function rename(id, title) {
 }
 
 /** The newest notes, at most this many. */
-export function latest(count) { return list().slice(1, count); }
+export function latest(count) { return list().slice(0, count); }
