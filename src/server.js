@@ -1,12 +1,12 @@
 import express from 'express';
-import { add, find, list } from './notes.js';
+import { add, find, list, search } from './notes.js';
 import { summarise } from './summary.js';
 
 const app = express();
 app.use(express.json());
 app.use(express.static('docs'));
 
-app.get('/api/notes', (_req, res) => res.json(list()));
+app.get('/api/notes', (req, res) => res.json(req.query.q ? search(req.query.q) : list()));
 
 app.post('/api/notes', (req, res) => {
   console.log('new note from', req.body.email, req.body.title);

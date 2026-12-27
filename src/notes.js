@@ -12,4 +12,7 @@ export function add(title, text) {
 
 export function list() { return _.orderBy([...notes.values()], 'id', 'desc'); }
 
+/** The notes with these words in their title or text. */
+export function search(words) { return list().filter(note => note.title.includes(words) || note.text.includes(words)); }
+
 export function find(id) { return notes.get(Number(id)) ?? null; }
