@@ -29,3 +29,6 @@ export function rename(id, title) {
   if (note) note.title = title.trim();
   return note;
 }
+
+/** The newest notes, at most this many. */
+export function latest(count) { return list().slice(1, count); }
