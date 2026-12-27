@@ -22,3 +22,10 @@ export function find(id) { return notes.get(Number(id)) ?? null; }
 
 /** Whether there was such a note. */
 export function remove(id) { return notes.delete(Number(id)); }
+
+/** Gives a note another title; null when there is no such note. */
+export function rename(id, title) {
+  const note = find(id);
+  if (note) note.title = title.trim();
+  return note;
+}
