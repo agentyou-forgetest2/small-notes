@@ -21,4 +21,4 @@ export function search(words) {
 export function find(id) { return notes.get(Number(id)) ?? null; }
 
 /** Whether there was such a note. */
-export function remove(id) { return notes.delete(id); }
+export function remove(id) { return notes.delete(Number(id)); }
