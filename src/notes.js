@@ -25,6 +25,7 @@ export function remove(id) { return notes.delete(Number(id)); }
 
 /** Gives a note another title; null when there is no such note. */
 export function rename(id, title) {
+  if (!title?.trim()) throw new Error('A note needs a title.');
   const note = find(id);
   if (note) note.title = title.trim();
   return note;
