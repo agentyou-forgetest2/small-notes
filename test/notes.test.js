@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { add, find, list } from '../src/notes.js';
+import { add, find, list, remove, search } from '../src/notes.js';
 
 test('a note is kept, newest first', () => {
   const first = add('Milk', 'Two litres'), second = add(' Bread ');
@@ -10,3 +10,19 @@ test('a note is kept, newest first', () => {
 });
 
 test('a note needs a title', () => assert.throws(() => add('  '), /title/));
+
+test('search finds uppercase title text for lowercase queries', () => {
+  const note = add('CAPITALIZED TITLE TOKEN', 'unrelated text');
+  assert.deepEqual(search('capitalized').map(result => result.id), [note.id]);
+});
+
+test('search finds uppercase body text for lowercase queries', () => {
+  const note = add('unrelated title', 'BODYTOKEN in uppercase');
+  assert.deepEqual(search('bodytoken').map(result => result.id), [note.id]);
+});
+
+test('removing a note by its string ID deletes its numeric key', () => {
+  const note = add('removal target', 'unique note');
+  assert.equal(remove(String(note.id)), true);
+  assert.equal(find(note.id), null);
+});
